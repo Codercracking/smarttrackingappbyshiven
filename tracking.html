@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Bus Tracking - Parul University</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body class="tracking-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Parul University</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tracking.html" class="active">Live Tracking</a></li>
+                <li><a href="admin.html">Admin Panel</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Tracking Container -->
+    <div class="tracking-container">
+        <!-- Bus Selection Sidebar -->
+        <aside class="bus-sidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-list"></i> Available Buses</h3>
+                <button class="refresh-btn" id="refreshBuses">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+            
+            <div class="bus-search">
+                <input type="text" id="busSearch" placeholder="Search bus number or route...">
+                <i class="fas fa-search"></i>
+            </div>
+
+            <div class="bus-list" id="busList">
+                <!-- Dynamically loaded bus items -->
+            </div>
+        </aside>
+
+        <!-- Map Container -->
+        <main class="map-section">
+            <div class="map-header">
+                <h2>Live Bus Tracking Map</h2>
+                <div class="map-controls">
+                    <button class="control-btn" id="centerMap" title="Center Map">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                    </button>
+                    <button class="control-btn" id="toggleTraffic" title="Toggle Traffic">
+                        <i class="fas fa-traffic-light"></i>
+                    </button>
+                    <button class="control-btn" id="fullscreenMap" title="Fullscreen">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="map"></div>
+
+            <!-- Floating Notification -->
+            <div class="notification-popup" id="notificationPopup">
+                <div class="notification-icon">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <div class="notification-content">
+                    <h4>Bus Approaching!</h4>
+                    <p id="notificationText">Your bus is arriving soon!</p>
+                </div>
+                <button class="close-notification" id="closeNotification">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </main>
+
+        <!-- Bus Details Panel -->
+        <aside class="bus-details-panel" id="busDetailsPanel">
+            <div class="panel-header">
+                <h3>Bus Information</h3>
+                <button class="close-panel" id="closePanel">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="bus-info-card" id="busInfoCard">
+                <div class="info-section">
+                    <div class="bus-number-display">
+                        <span class="label">Bus</span>
+                        <span class="number" id="displayBusNumber">-</span>
+                    </div>
+                    <div class="status-badge" id="displayStatus">
+                        <i class="fas fa-circle"></i> <span>On Route</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4><i class="fas fa-route"></i> Route Information</h4>
+                    <div class="info-item">
+                        <span class="info-label">Route Name:</span>
+                        <span class="info-value" id="displayRoute">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Current Stop:</span>
+                        <span class="info-value" id="displayCurrentStop">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Next Stop:</span>
+                        <span class="info-value" id="displayNextStop">-</span>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4><i class="fas fa-user-tie"></i> Driver Details</h4>
+                    <div class="driver-card-detailed">
+                        <div class="driver-avatar-large">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="driver-info-detailed">
+                            <div class="driver-name-badge">
+                                <p class="driver-name" id="displayDriverName">-</p>
+                                <span class="driver-badge"><i class="fas fa-id-card"></i> Verified</span>
+                            </div>
+                            <div class="driver-contact-details">
+                                <div class="contact-item">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <span class="label">Mobile</span>
+                                        <span class="value" id="displayDriverPhone">-</span>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-id-badge"></i>
+                                    <div>
+                                        <span class="label">License Number</span>
+                                        <span class="value" id="displayDriverLicense">-</span>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <div>
+                                        <span class="label">Experience</span>
+                                        <span class="value" id="displayDriverExperience">-</span>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <i class="fas fa-star"></i>
+                                    <div>
+                                        <span class="label">Rating</span>
+                                        <span class="value" id="displayDriverRating">-</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn-call-driver" id="callDriver">
+                                <i class="fas fa-phone-alt"></i> Call Driver
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4><i class="fas fa-clock"></i> Timing</h4>
+                    <div class="timing-card">
+                        <div class="time-box">
+                            <span class="time-label">Last Updated</span>
+                            <span class="time-value" id="displayLastUpdate">-</span>
+                        </div>
+                        <div class="time-box eta-box">
+                            <span class="time-label">Estimated Arrival</span>
+                            <span class="time-value eta-value" id="displayETA">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h4><i class="fas fa-map-pin"></i> Location</h4>
+                    <div class="info-item">
+                        <span class="info-label">Latitude:</span>
+                        <span class="info-value" id="displayLat">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Longitude:</span>
+                        <span class="info-value" id="displayLng">-</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary btn-block ripple-btn" id="refreshLocation">
+                    <i class="fas fa-sync-alt"></i> Refresh Location
+                </button>
+
+                <button class="btn btn-secondary btn-block" id="notifyMe">
+                    <i class="fas fa-bell"></i> Notify When Near
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header" id="chatbotHeader">
+            <i class="fas fa-robot"></i>
+            <span>Bus Assistant</span>
+            <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="bot-message">
+                Hi! I'm your Parul University bus assistant. Ask me about bus locations, routes, or arrival times. Try "Where is Bus PU-01?" or "When will my bus arrive?"
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your question...">
+            <button id="sendChat"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

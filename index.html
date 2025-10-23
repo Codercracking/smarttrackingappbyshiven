@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parul University - Smart Bus Tracking System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="bus-loader">
+            <div class="bus-body">
+                <div class="bus-window"></div>
+                <div class="bus-window"></div>
+                <div class="bus-window"></div>
+            </div>
+            <div class="bus-wheels">
+                <div class="wheel"></div>
+                <div class="wheel"></div>
+            </div>
+        </div>
+        <p class="loading-text">Finding your bus<span class="dots">...</span></p>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Parul University</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="tracking.html">Live Tracking</a></li>
+                <li><a href="admin.html">Admin Panel</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="clouds">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+        </div>
+        
+        <div class="hero-content" data-aos="fade-up">
+            <h1 class="hero-title">
+                <span class="gradient-text">Parul University</span> Bus Tracking System
+            </h1>
+            <p class="hero-subtitle">Track your university bus in real-time across Vadodara, Gujarat with precision and ease</p>
+            
+            <div class="hero-buttons">
+                <a href="tracking.html" class="btn btn-primary glow-btn">
+                    <i class="fas fa-map-marked-alt"></i> Track My Bus
+                </a>
+                <button class="btn btn-secondary" id="voiceSearchBtn">
+                    <i class="fas fa-microphone"></i> Voice Search
+                </button>
+            </div>
+
+            <!-- Voice Search Indicator -->
+            <div class="voice-indicator" id="voiceIndicator">
+                <div class="pulse-ring"></div>
+                <i class="fas fa-microphone"></i>
+                <p>Listening... Say "Track Bus [Number]"</p>
+            </div>
+        </div>
+
+        <!-- Animated Bus SVG -->
+        <div class="animated-bus-container">
+            <div class="road"></div>
+            <svg class="animated-bus" viewBox="0 0 200 100" data-aos="fade-left" data-aos-delay="300">
+                <defs>
+                    <linearGradient id="busGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <!-- Bus Body -->
+                <rect x="20" y="30" width="140" height="50" rx="8" fill="url(#busGradient)" stroke="#333" stroke-width="2"/>
+                <!-- Windows -->
+                <rect x="30" y="38" width="25" height="20" rx="3" fill="#87CEEB" opacity="0.8"/>
+                <rect x="60" y="38" width="25" height="20" rx="3" fill="#87CEEB" opacity="0.8"/>
+                <rect x="90" y="38" width="25" height="20" rx="3" fill="#87CEEB" opacity="0.8"/>
+                <rect x="120" y="38" width="25" height="20" rx="3" fill="#87CEEB" opacity="0.8"/>
+                <!-- Door -->
+                <rect x="28" y="58" width="18" height="22" rx="2" fill="#555"/>
+                <!-- Headlights -->
+                <circle cx="160" cy="45" r="4" fill="#FFFF00" class="headlight"/>
+                <circle cx="160" cy="65" r="4" fill="#FF0000"/>
+                <!-- Wheels -->
+                <g class="bus-wheel">
+                    <circle cx="50" cy="82" r="10" fill="#333"/>
+                    <circle cx="50" cy="82" r="6" fill="#666"/>
+                    <circle cx="50" cy="82" r="3" fill="#999"/>
+                </g>
+                <g class="bus-wheel">
+                    <circle cx="130" cy="82" r="10" fill="#333"/>
+                    <circle cx="130" cy="82" r="6" fill="#666"/>
+                    <circle cx="130" cy="82" r="3" fill="#999"/>
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2 class="section-title" data-aos="fade-up">Why Choose Our System?</h2>
+        <div class="features-grid">
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="100">
+                <div class="icon-box">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Real-Time Tracking</h3>
+                <p>Track your bus location live on an interactive map with precise GPS coordinates</p>
+            </div>
+
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="200">
+                <div class="icon-box">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <h3>Smart Notifications</h3>
+                <p>Get instant alerts when your bus is approaching your stop</p>
+            </div>
+
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="300">
+                <div class="icon-box">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3>AI Assistant</h3>
+                <p>Ask our chatbot anything about bus routes, timings, and arrival predictions</p>
+            </div>
+
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="400">
+                <div class="icon-box">
+                    <i class="fas fa-microphone"></i>
+                </div>
+                <h3>Voice Search</h3>
+                <p>Simply speak to track your bus - hands-free and convenient</p>
+            </div>
+
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="500">
+                <div class="icon-box">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Arrival Prediction</h3>
+                <p>AI-powered ETA calculation to help you plan your schedule</p>
+            </div>
+
+            <div class="feature-card" data-aos="flip-left" data-aos-delay="600">
+                <div class="icon-box">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Responsive Design</h3>
+                <p>Seamless experience across all devices - desktop, tablet, and mobile</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bus Status Quick View -->
+    <section class="quick-status">
+        <h2 class="section-title" data-aos="fade-up">Active Buses</h2>
+        <div class="bus-grid" id="busGrid">
+            <!-- Dynamically loaded bus cards -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-graduation-cap"></i> Parul University</h3>
+                <p>Making university commute smarter and easier for students across Vadodara, Gujarat.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="tracking.html">Live Tracking</a></li>
+                    <li><a href="admin.html">Admin Panel</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fas fa-envelope"></i> transport@paruluniversity.ac.in</p>
+                <p><i class="fas fa-phone"></i> +91 2668 260300</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Parul University Bus Tracking System. All rights reserved. | Vadodara, Gujarat, India</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header" id="chatbotHeader">
+            <i class="fas fa-robot"></i>
+            <span>Bus Assistant</span>
+            <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="bot-message">
+                Hi! I'm your Parul University bus assistant. Ask me about bus locations, routes, or arrival times. Try "Where is Bus PU-01?" or "When will my bus arrive?"
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Type your question...">
+            <button id="sendChat"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

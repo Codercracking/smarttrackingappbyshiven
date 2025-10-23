@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Parul University Transport</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Parul University</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tracking.html">Live Tracking</a></li>
+                <li><a href="admin.html" class="active">Admin Panel</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fas fa-user-shield"></i>
+                <h2>Parul University - Admin Login</h2>
+                <p>Transport Management System - Vadodara, Gujarat</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Username
+                    </label>
+                    <input type="text" id="username" placeholder="Enter username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="remember"> Remember me
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <p class="login-hint">Demo credentials: admin / admin123</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-container" id="adminDashboard" style="display: none;">
+        <!-- Header -->
+        <div class="admin-header">
+            <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+            <div class="admin-user">
+                <span id="adminUsername">Admin</span>
+                <button class="btn btn-secondary btn-sm" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-bus"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalBuses">0</h3>
+                    <p>Total Buses</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="activeBuses">0</h3>
+                    <p>Active Buses</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-route"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalRoutes">0</h3>
+                    <p>Routes</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="activeUsers">0</h3>
+                    <p>Active Users</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Admin Content -->
+        <div class="admin-grid">
+            <!-- Update Bus Location -->
+            <div class="admin-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> Update Bus Location</h3>
+                </div>
+                <div class="card-body">
+                    <form id="updateLocationForm">
+                        <div class="form-group">
+                            <label for="busSelect">Select Bus</label>
+                            <select id="busSelect" required>
+                                <option value="">-- Select a Bus --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="latitude">Latitude</label>
+                                <input type="number" id="latitude" step="0.000001" placeholder="e.g., 40.7128" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="longitude">Longitude</label>
+                                <input type="number" id="longitude" step="0.000001" placeholder="e.g., -74.0060" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currentStopUpdate">Current Stop</label>
+                            <input type="text" id="currentStopUpdate" placeholder="Enter current stop name">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-sync-alt"></i> Update Location
+                        </button>
+                    </form>
+
+                    <div class="quick-locations">
+                        <p><strong>Quick Locations (Vadodara):</strong></p>
+                        <button class="btn btn-sm btn-outline" onclick="setLocation(22.2644, 73.1848)">
+                            <i class="fas fa-map-pin"></i> Parul University Campus
+                        </button>
+                        <button class="btn btn-sm btn-outline" onclick="setLocation(22.3039, 73.1812)">
+                            <i class="fas fa-map-pin"></i> Vadodara Railway Station
+                        </button>
+                        <button class="btn btn-sm btn-outline" onclick="setLocation(22.2587, 73.3606)">
+                            <i class="fas fa-map-pin"></i> Gorwa Circle
+                        </button>
+                        <button class="btn btn-sm btn-outline" onclick="setLocation(22.2465, 73.1632)">
+                            <i class="fas fa-map-pin"></i> Sama Bus Stand
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bus Status Management -->
+            <div class="admin-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-toggle-on"></i> Bus Status Management</h3>
+                </div>
+                <div class="card-body">
+                    <form id="statusForm">
+                        <div class="form-group">
+                            <label for="busStatusSelect">Select Bus</label>
+                            <select id="busStatusSelect" required>
+                                <option value="">-- Select a Bus --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="busStatus">Status</label>
+                            <select id="busStatus" required>
+                                <option value="On Route">On Route</option>
+                                <option value="Reached College">Reached College</option>
+                                <option value="Maintenance">Maintenance</option>
+                                <option value="Off Duty">Off Duty</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="statusNotes">Notes (Optional)</label>
+                            <textarea id="statusNotes" rows="3" placeholder="Add any additional notes..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-save"></i> Update Status
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Bus List Management -->
+            <div class="admin-card full-width">
+                <div class="card-header">
+                    <h3><i class="fas fa-list"></i> All Buses</h3>
+                    <button class="btn btn-primary btn-sm" id="addBusBtn">
+                        <i class="fas fa-plus"></i> Add New Bus
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Bus #</th>
+                                    <th>Route</th>
+                                    <th>Driver</th>
+                                    <th>Status</th>
+                                    <th>Location</th>
+                                    <th>Last Update</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="busTableBody">
+                                <!-- Dynamically loaded -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Bus Modal -->
+    <div class="modal-overlay" id="addBusModal" style="display: none;">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fas fa-bus"></i> Add New Bus</h3>
+                <button class="close-modal" id="closeAddModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addBusForm">
+                <div class="form-group">
+                    <label for="newBusNumber">Bus Number</label>
+                    <input type="text" id="newBusNumber" placeholder="e.g., 5" required>
+                </div>
+                <div class="form-group">
+                    <label for="newRoute">Route Name</label>
+                    <input type="text" id="newRoute" placeholder="e.g., North Campus Route" required>
+                </div>
+                <div class="form-group">
+                    <label for="newDriver">Driver Name</label>
+                    <input type="text" id="newDriver" placeholder="e.g., John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="newDriverPhone">Driver Phone</label>
+                    <input type="tel" id="newDriverPhone" placeholder="e.g., +1-555-123-4567" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="newLat">Initial Latitude</label>
+                        <input type="number" id="newLat" step="0.000001" value="40.7128" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newLng">Initial Longitude</label>
+                        <input type="number" id="newLng" step="0.000001" value="-74.0060" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-plus"></i> Add Bus
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
